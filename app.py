@@ -14,9 +14,9 @@ def get_customer_by_id(id:int) -> str|None:
         case 1:
             return jsonify(customer.iloc[0].to_dict())
         case 0:
-            return jsonify({"error": f"Customer with ID {id} not found"})
+            return jsonify({"error": f"Customer with ID {id} not found"}), 404
         case _:
-            return jsonify({"error": f"Found multiple customers with the ID {id}"})
+            return jsonify({"error": f"Found multiple customers with the ID {id}"}), 500
 
 
 if __name__ == "__main__":

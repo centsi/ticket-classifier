@@ -18,10 +18,22 @@ def main():
 
 
 @tool
-def get_customer_by_id(id:int) -> str|None:
-    """Returns the customer name given their customer ID"""
+def get_customer_by_id(id:int) -> dict|None:
+    """Returns the customer name given their customer ID.
+    
+    Args:
+        id: The ID of the customer to lookup.
+
+    Returns:
+        A dict containing either the customer record.
+
+    Raises:
+        requests.exceptions.RequestException: If the request fails or the server returns a 4xx or 5xx response.
+    """
     response = requests.get(f'http://127.0.0.1:5000/ticket-classifier/api/v1.0/get_customer_from_id/{id}')
-    return response.json()
+    response.raise_for_status()
+    result = response.json()
+    return result
 
 
 async def test():

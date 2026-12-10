@@ -1,7 +1,8 @@
 import pandas as pd
 from datetime import datetime
 
-def get_tickets():
+def get_tickets() -> pd.DataFrame:
+    """Returns a DataFrame of made up trouble tickets."""
     return pd.DataFrame([
         {
             'title': 'Blank screen',
@@ -20,7 +21,8 @@ def get_tickets():
     ])
 
 
-def get_customers():
+def get_customers() -> pd.DataFrame:
+    """Returns a DataFrame of made up customers."""
     return pd.DataFrame([
         {
             'id': 1,
