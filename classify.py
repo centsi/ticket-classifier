@@ -11,6 +11,7 @@ import langgraph
 from langchain.tools import tool
 from langchain.chat_models import init_chat_model
 import requests
+from langchain.agents.middleware.types import InputAgentState
 
 class MessagesState(TypedDict):
     messages: Annotated[list[AnyMessage], operator.add]
@@ -63,53 +64,19 @@ def get_customer_by_id(id:int) -> dict:
 
 
 tools = [get_customer_by_id]
-# tools_by_name = {tool.name: tool for tool in tools}
-# model_with_tools = model.bind_tools(tools)
 
-
-# def llm_call(state: dict):
-#     """LLM decides whether to call a tool or not"""
-
-#     return {
-#         "messages": [
-#             model_with_tools.invoke(
-#                 [
-#                     SystemMessage(
-#                         content="You are a helpful assistant tasked with classifying and summarizing tickets and looking up the associated customer."
-#                     )
-#                 ]
-#                 + state["messages"]
-#             )
-#         ],
-#         "llm_calls": state.get('llm_calls', 0) + 1
-#     }
-
-
-# def tool_node(state: dict):
-#     """Performs the tool call"""
-
-#     result = []
-#     for tool_call in state["messages"][-1].tool_calls:
-#         tool = tools_by_name[tool_call["name"]]
-#         observation = tool.invoke(tool_call["args"])
-#         result.append(ToolMessage(content=observation, tool_call_id=tool_call["id"]))
-#     return {"messages": result}
-
-
-# def should_continue(state: MessagesState) -> Literal["tool_node", END]:
-#     """Decide if we should continue the loop or stop based upon whether the LLM made a tool call"""
-
-#     messages = state["messages"]
-#     last_message = messages[-1]
-
-#     # If the LLM makes a tool call, then perform an action
-#     if last_message.tool_calls:
-#         return "tool_node"
-
-#     # Otherwise, we stop (reply to the user)
-#     return END
 
 def classify_tickets(df: pd.DataFrame) -> pd.DataFrame:
+    """Asks the model to classify and summarize the tickets in the given DataFrame with a structured response which is then converted back into a DataFrame.
+    
+    Args:
+        df: A DataFrame containing the tickets to classify and summarize.
+        
+    Returns:
+        A DataFrame with the results.
+        
+    Raises:
+        """
 
 
     model = init_chat_model(
@@ -123,34 +90,11 @@ def classify_tickets(df: pd.DataFrame) -> pd.DataFrame:
         response_format=TicketResults
     )
 
-
-    # Build workflow
-    # agent_builder = StateGraph(MessagesState)
-
-    # # Add nodes
-    # agent_builder.add_node("agent", agent)
-    # # agent_builder.add_node("tool_node", tool_node)
-
-    # # Add edges to connect nodes
-    # agent_builder.add_edge(START, "agent")
-    # agent_builder.add_edge("agent", END)
-    # agent_builder.add_conditional_edges(
-    #     "llm_call",
-    #     should_continue,
-    #     ["tool_node", END]
-    # )
-    # agent_builder.add_edge("tool_node", "llm_call")
-
-    # Compile the agent
-    # agent = agent_builder.compile(
-    #     reponse_format = {}
-    # )
-
-    messages = [
+    messages = InputAgentState(messages=[
         HumanMessage(content="Please classify and summarize the following tickets and find the correct customer."),
         HumanMessage(content=df.to_json(date_format="iso"))
-    ]
-    messages = agent.invoke({"messages": messages},stream_mode='values')
+    ])
+    messages = agent.invoke(messages,stream_mode='values')
 
     response = next(filter(lambda m: isinstance(m,AIMessage),reversed(messages['messages'])))
     result = TicketResults.model_validate_json(response.content[0]['text'])

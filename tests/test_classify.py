@@ -20,3 +20,10 @@ def test_classify_tickets():
 
     # Check that the result has the same number of rows as the input
     assert df_result.shape[0] == df_tickets.shape[0]
+
+
+@pytest.mark.flask
+def test_tool_get_customer_by_id():
+    # Test the get_customer_by_id tool with a valid ID
+    response = classify.get_customer_by_id.invoke({"id": 1})
+    assert isinstance(response, dict)
