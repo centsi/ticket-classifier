@@ -5,6 +5,8 @@ Support-ticket triage prototype: classifies and summarises synthetic tickets, lo
 
 Here are sample inputs and outputs from the classify.classify_tickets() function:
 
+# TODO: Json and markdown table for inout and output
+
 ---
 --Input--
 
