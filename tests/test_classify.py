@@ -27,3 +27,6 @@ def test_tool_get_customer_by_id():
     # Test the get_customer_by_id tool with a valid ID
     response = classify.get_customer_by_id.invoke({"id": 1})
     assert isinstance(response, dict)
+
+
+# TODO Make the tests show engineering judgement. The classifier test checks the row count, not the category or customer. Add a few labelled examples and a missing-customer case that never invents a match. Since the ticket already contains a customer ID, I’d do that lookup in Python and let the model classify and summarise. Use Flask’s test client (https://flask.palletsprojects.com/en/stable/testing/?utm_source=chatgpt.com) for route tests and put the no-key tests in GitHub Actions.
