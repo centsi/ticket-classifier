@@ -96,9 +96,9 @@ def classify_tickets(df: pd.DataFrame) -> pd.DataFrame:
     ])
     messages = agent.invoke(messages,stream_mode='values')
 
-    response = next(filter(lambda m: isinstance(m,AIMessage),reversed(messages['messages'])))
-    result = TicketResults.model_validate_json(response.content[0]['text'])
-    df_result = pd.DataFrame([res.model_dump() for res in result.results])
+    response = messages['structured_response']
+    # result = TicketResults.model_validate_json(response.content[0]['text'])
+    df_result = pd.DataFrame([res.model_dump() for res in response.results])
     return df_result
 
 
@@ -109,5 +109,6 @@ def classify_tickets(df: pd.DataFrame) -> pd.DataFrame:
 if __name__ == '__main__':
     df = mockup_data.get_tickets()
     df_res = classify_tickets(df)
+    # TODO: Join the results with the original DataFrame and print
     pass
     

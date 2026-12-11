@@ -1,0 +1,2 @@
+title,description,createdOn,status,owner,steps,customer_id
+Blank screen,The PC isn't doing anything,2026-01-01,Closed,Lawrence,"[{'descrption': 'Plugged in. Works fine.', 'date': datetime.datetime(2026, 1, 1, 9, 0)}]",1
