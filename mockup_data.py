@@ -5,6 +5,7 @@ def get_tickets() -> pd.DataFrame:
     """Returns a DataFrame of made up trouble tickets."""
     return pd.DataFrame([
         {
+            'id': 1,
             'title': 'Blank screen',
             'description': "The PC isn't doing anything",
             'createdOn': datetime(2026,1,1),

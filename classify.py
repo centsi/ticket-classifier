@@ -26,6 +26,7 @@ class Customer(BaseModel):
 
 
 class TicketResult(BaseModel):
+    ticket_id: int
     clasification: str
     summary: str
     customer: Customer
@@ -109,6 +110,7 @@ def classify_tickets(df: pd.DataFrame) -> pd.DataFrame:
 if __name__ == '__main__':
     df = mockup_data.get_tickets()
     df_res = classify_tickets(df)
-    # TODO: Join the results with the original DataFrame and print
+    df_full = pd.merge(df, df_res, left_on='id', right_on='ticket_id', how='left')
+    print(df_full)
     pass
     
