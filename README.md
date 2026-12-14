@@ -61,5 +61,5 @@ python -m pytest
 Various tests require the flask server to be running. To avoid those use this command:
 
 ```bash
-python -m pytest -m "NOT flask"
+python -m pytest -m "not flask"
 ```
