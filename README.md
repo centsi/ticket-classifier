@@ -34,7 +34,8 @@ Here are sample inputs and outputs from the classify.classify_tickets() function
 TODO: Json and markdown table for inout and output
 
 ---
---Input--
+### Input
+All the input data can be seen in the file mockup_data.py.
 
 
 ---
