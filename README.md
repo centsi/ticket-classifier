@@ -13,7 +13,7 @@ pip install -r requirements.txt
 
 # Usage
 1. Launch the flask server
-`flask run'
+`flask run`
 
 2. Launch the classifier:
 `python ticket-classifier.py`
