@@ -19,7 +19,8 @@ flask run
 
 3. Launch the classifier:
 ```bash
-python ticket-classifier.py```
+python ticket-classifier.py
+```
 
 # Results
 
