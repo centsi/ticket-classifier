@@ -41,3 +41,14 @@ TODO: Json and markdown table for inout and output
 --Output--
 
 ## Tests
+Run the included tests using the pytest modue:
+
+```bash
+python -m pytest
+```
+
+Various tests require the flask server to be running. To avoid those use this command:
+
+```bash
+python -m pytest -k "NOT flask"
+```
