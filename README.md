@@ -12,11 +12,14 @@ pip install -r requirements.txt
 ```
 
 # Usage
-1. Launch the flask server
-`flask run`
+1. Launch the flask server:
+```bash
+flask run
+```
 
-2. Launch the classifier:
-`python ticket-classifier.py`
+3. Launch the classifier:
+```bash
+python ticket-classifier.py```
 
 # Results
 
