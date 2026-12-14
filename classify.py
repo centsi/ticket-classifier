@@ -30,6 +30,9 @@ class TicketResult(BaseModel):
     ticket_id: int
     clasification: str
     summary: str
+    resolved: bool
+    resolution: str|None
+    urgency: Literal["Low", "Medium", "High"]
     customer: Customer
 
 
@@ -100,6 +103,6 @@ if __name__ == '__main__':
     df_res = classify_tickets(df)
     print(df_res.to_markdown())
     df_full = pd.merge(df, df_res, left_on='id', right_on='ticket_id', how='left')
-    print(df_full.to_markdown())
+    # print(df_full.to_markdown())
     pass
     
