@@ -24,7 +24,7 @@ flask run
 
 3. Launch the classifier:
 ```bash
-python classifier.py
+python classify.py
 ```
 
 ## Results
