@@ -3,7 +3,7 @@ Mockup classifier showcasing skills.
 
 Support-ticket triage prototype: classifies and summarises synthetic tickets, looks up customers through a Flask API, and returns validated results.
 
-# Installation
+## Installation
 Clone the repository and install dependencies:
 ```bash
 git clone https://github.com/centsi/ticket-classifier.git
@@ -11,7 +11,7 @@ cd ticket-classifier
 pip install -r requirements.txt
 ```
 
-# Usage
+## Usage
 1. Add a Google Gemini authentication token to the environment:
 ```bash
 export GOOGLE_API_KEY="<your key>"
@@ -27,11 +27,11 @@ flask run
 python ticket-classifier.py
 ```
 
-# Results
+## Results
 
 Here are sample inputs and outputs from the classify.classify_tickets() function:
 
-# TODO: Json and markdown table for inout and output
+TODO: Json and markdown table for inout and output
 
 ---
 --Input--
