@@ -12,7 +12,12 @@ pip install -r requirements.txt
 ```
 
 # Usage
-1. Launch the flask server:
+1. Add a Google Gemini authentication token to the environment:
+```bash
+export GOOGLE_API_KEY="<your key>"
+```
+
+2. Launch the flask server:
 ```bash
 flask run
 ```
