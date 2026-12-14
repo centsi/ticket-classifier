@@ -6,7 +6,7 @@ Support-ticket triage prototype: classifies and summarises synthetic tickets, lo
 # Installation
 Clone the repository and install dependencies:
 ```bash
-git clone https://github.com/yourname/ticket-classifier.git
+git clone https://github.com/centsi/ticket-classifier.git
 cd ticket-classifier
 pip install -r requirements.txt
 ```
