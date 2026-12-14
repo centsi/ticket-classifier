@@ -13,6 +13,7 @@ from langchain.chat_models import init_chat_model
 import requests
 from langchain.agents.middleware.types import InputAgentState
 
+
 class MessagesState(TypedDict):
     messages: Annotated[list[AnyMessage], operator.add]
     llm_calls: int
@@ -34,15 +35,6 @@ class TicketResult(BaseModel):
 
 class TicketResults(BaseModel):
     results: List[TicketResult]
-    
-
-# model = init_chat_model(
-#     "gpt-5-nano",
-#     temperature=0
-# )
-
-# model.invoke("Say hello")
-# pass
 
 
 @tool
@@ -103,14 +95,11 @@ def classify_tickets(df: pd.DataFrame) -> pd.DataFrame:
     return df_result
 
 
-# async def test():
-#     response = await get_customer_by_id.ainvoke({"id":1})
-
-
 if __name__ == '__main__':
     df = mockup_data.get_tickets()
     df_res = classify_tickets(df)
+    print(df_res.to_markdown())
     df_full = pd.merge(df, df_res, left_on='id', right_on='ticket_id', how='left')
-    print(df_full)
+    print(df_full.to_markdown())
     pass
     
