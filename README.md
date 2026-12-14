@@ -8,7 +8,8 @@ Clone the repository and install dependencies:
 ```bash
 git clone https://github.com/yourname/MyProject.git
 cd MyProject
-pip install -r requirements.txt```
+pip install -r requirements.txt
+```
 
 # Usage
 1. Launch the flask server
