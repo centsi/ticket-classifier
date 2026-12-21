@@ -1,2 +1,6 @@
 [pytest]
-markers = ["flask: Tests that require flask to be running.","mockup: Tests mockup data"]
+markers = [
+    "flask: Tests that require flask to be running.",
+    "mockup: Tests mockup data",
+    "GOOGLE_API_KEY: Tests that require the google model to be authenticated using the environment variable."
+]

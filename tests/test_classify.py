@@ -2,6 +2,7 @@ import pytest
 import pandas as pd
 import classify
 
+@pytest.mark.GOOGLE_API_KEY
 @pytest.mark.flask
 def test_classify_tickets():
     # Get mock tickets
