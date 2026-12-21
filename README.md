@@ -63,3 +63,9 @@ Various tests require the flask server to be running. To avoid those use this co
 ```bash
 python -m pytest -m "not flask"
 ```
+
+Currently one test requires the GOOGLE_API_KEY environment variable to be set. To avoid it use this command:
+
+```bash
+python -m pytest -m "not GOOGLE_API_KEY"
+```
